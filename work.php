@@ -9,23 +9,24 @@
 
 <!-- Форма ввода -->
 <form action="" method="post">
-    <input type="number" name="num1" value="<?php echo isset($_POST['num1']) ? $_POST['num1'] : ''; ?>">
+    <input type="number" name="num1" value="<?php echo htmlspecialchars($_POST['num1'] ?? $_GET['num1'] ?? '', ENT_QUOTES); ?>">
     <select name="operation">
-        <option value="+" <?php if(isset($_POST['operation']) && $_POST['operation'] == "+") echo 'selected' ?>>+</option>
-        <option value="-" <?php if(isset($_POST['operation']) && $_POST['operation'] == "-") echo 'selected' ?>>-</option>
-        <option value="*" <?php if(isset($_POST['operation']) && $_POST['operation'] == "*") echo 'selected' ?>>*</option>
-        <option value="/" <?php if(isset($_POST['operation']) && $_POST['operation'] == "/") echo 'selected' ?>>/</option>
+        <option value="+" <?php echo (($_POST['operation'] ?? $_GET['operation'] ?? '') === '+') ? 'selected' : ''; ?>>+</option>
+        <option value="-" <?php echo (($_POST['operation'] ?? $_GET['operation'] ?? '') === '-') ? 'selected' : ''; ?>>-</option>
+        <option value="*" <?php echo (($_POST['operation'] ?? $_GET['operation'] ?? '') === '*') ? 'selected' : ''; ?>>*</option>
+        <option value="/" <?php echo (($_POST['operation'] ?? $_GET['operation'] ?? '') === '/') ? 'selected' : ''; ?>>/</option>
     </select>
-    <input type="number" name="num2" value="<?php echo isset($_POST['num2']) ? $_POST['num2'] : ''; ?>">
-    <button type="submit">Отправить</button>
+    <input type="number" name="num2" value="<?php echo htmlspecialchars($_POST['num2'] ?? $_GET['num2'] ?? '', ENT_QUOTES); ?>">
+    <button type="submit">Посчитать</button>
 </form>
 
 <!-- Результат -->
 <?php
-if ($_SERVER["REQUEST_METHOD"] === "POST") {
-    $num1 = $_POST['num1'];
-    $num2 = $_POST['num2'];
-    $op = $_POST['operation'];
+$num1 = $_POST['num1'] ?? $_GET['num1'] ?? null;
+$num2 = $_POST['num2'] ?? $_GET['num2'] ?? null;
+$op = $_POST['operation'] ?? $_GET['operation'] ?? null;
+
+if ($num1 !== null && $num2 !== null && $op !== null) {
 
     switch ($op) {
         case '+':
@@ -48,7 +49,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $result = "Неправильная операция";
     }
 
-    echo "<p>Результат: $result</p>";
+    echo "<p>Результат: " . htmlspecialchars($result, ENT_QUOTES) . "</p>";
 }
 ?>
 </body>
